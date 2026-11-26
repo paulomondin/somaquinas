@@ -145,8 +145,12 @@ header .btn{min-height:44px;font-size:16px;padding:0 18px}
 .ct small{display:block;color:var(--soft);font-weight:500;font-size:14px}
 .ct span{overflow-wrap:anywhere}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
+.maps{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+@media(max-width:600px){.maps .btn{flex:1 1 100%}}
 footer{background:var(--g3);color:var(--soft);padding:36px max(5vw,18px) 100px;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px 40px}
+footer .wrap>div:last-child{text-align:right}
+@media(max-width:900px){footer .wrap{grid-template-columns:1fr}footer .wrap>div:last-child{text-align:left}}
 footer img{height:72px}
 footer .sl{font:800 22px/1.15 "Saira Condensed",sans-serif;color:#fff;margin:0}
 footer p{margin:2px 0}
@@ -175,6 +179,7 @@ footer p{margin:2px 0}
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
 <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 17.5a8.8 8.8 0 1 1 15.6 0"/><path d="M12 13.5l4-4.5"/><circle cx="12" cy="13.5" r="1.4"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
 </defs></svg>
@@ -295,13 +300,17 @@ footer p{margin:2px 0}
   <div class="ct">
     <a class="wa" href="https://wa.me/5515988010060"><svg class="ico" style="fill:currentColor;stroke:none;padding:11px"><use href="#wa"/></svg><span>(15) 98801-0060<small>WhatsApp e telefone</small></span></a>
     <a href="mailto:totalrolamentos01@gmail.com"><svg class="ico"><use href="#i-mail"/></svg><span>totalrolamentos01@gmail.com<small>E-mail</small></span></a>
-    <div><svg class="ico"><use href="#i-pin"/></svg><span>Votorantim / Sorocaba - SP<small>Atendemos todo o Brasil</small></span></div>
+    <a href="https://www.google.com/maps/search/?api=1&query=Rodovia%20Dr.%20Miguel%20Afonso%20Ferreira%20de%20Castilho%2C%201527%20-%20Jardim%20Bandeirantes%2C%20Votorantim%20-%20SP%2C%2018115-440" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg><span>Rod. Dr. Miguel Afonso Ferreira de Castilho, 1527<small>Jardim Bandeirantes, Votorantim - SP · CEP 18115-440</small></span></a>
+  </div>
+  <div class="maps">
+    <a class="btn btn-y" href="https://www.google.com/maps/search/?api=1&query=Rodovia%20Dr.%20Miguel%20Afonso%20Ferreira%20de%20Castilho%2C%201527%20-%20Jardim%20Bandeirantes%2C%20Votorantim%20-%20SP%2C%2018115-440" target="_blank" rel="noopener"><svg class="ico" style="width:22px;height:22px"><use href="#i-pin"/></svg>Abrir no Google Maps</a>
+    <a class="btn btn-o" href="https://waze.com/ul?q=Rodovia%20Dr.%20Miguel%20Afonso%20Ferreira%20de%20Castilho%2C%201527%20-%20Jardim%20Bandeirantes%2C%20Votorantim%20-%20SP%2C%2018115-440&navigate=yes" target="_blank" rel="noopener"><svg class="ico" style="width:22px;height:22px"><use href="#i-nav"/></svg>Ir com o Waze</a>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <img src="img/logo.svg" alt="Só Máquinas">
-  <div><p class="sl">Recuperamos componentes. Restauramos produtividade.</p><p>Linha florestal · Linha amarela · Votorantim / Sorocaba - SP</p></div>
+  <div><p class="sl">Recuperamos componentes. Restauramos produtividade.</p><p>Rod. Dr. Miguel Afonso Ferreira de Castilho, 1527 · Jardim Bandeirantes · Votorantim - SP · <span style="white-space:nowrap">CEP 18115-440</span></p></div>
   <div><p>© <span id="yr">2026</span> Só Máquinas</p><p>CNPJ 18.581.328/0001-04</p></div>
 </div></footer>
 
