@@ -9,6 +9,9 @@ var _c=null;try{_c=localStorage.getItem('sm_consent');}catch(e){}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 if(_c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
 </script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-742S2DBX8R"></script>
+<script>gtag('js',new Date());gtag('config','G-742S2DBX8R');</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -443,8 +446,8 @@ const set=g=>{try{localStorage.setItem('sm_consent',g);}catch(e){}
   dataLayer.push({event:'consent_update',consent:g});ck.hidden=true;ck.style.display='none';};
 document.getElementById('ck-ok').addEventListener('click',()=>set('granted'));
 document.getElementById('ck-no').addEventListener('click',()=>set('denied'));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a)dataLayer.push({event:'whatsapp_click',link_url:a.href});
-  const t=e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(t)dataLayer.push({event:t.href.startsWith('tel:')?'phone_click':'email_click'});});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a){dataLayer.push({event:'whatsapp_click',link_url:a.href});gtag('event','whatsapp_click',{link_url:a.href});}
+  const t=e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(t){const n=t.href.startsWith('tel:')?'phone_click':'email_click';dataLayer.push({event:n});gtag('event',n);}});
 }
 </script>
 </body>
