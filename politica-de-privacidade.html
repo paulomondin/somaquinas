@@ -2,6 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+var _c=null;try{_c=localStorage.getItem('sm_consent');}catch(e){}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+if(_c==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MNL7WVMM');</script>
+<!-- End Google Tag Manager -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidade | Só Máquinas</title>
 <meta name="description" content="Política de Privacidade e de Cookies do site da Só Máquinas, em conformidade com a Lei Geral de Proteção de Dados (LGPD).">
@@ -36,6 +51,10 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MNL7WVMM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <header><div class="w">
   <a href="./"><img src="img/logo.svg" alt="Só Máquinas"></a>
   <a class="back" href="./">← Voltar ao site</a>
@@ -106,5 +125,27 @@ footer a{color:#fff}
   <p>© <span id="yr">2026</span> Só Máquinas · CNPJ 18.581.328/0001-04 · <a href="./">somaquinas.ind.br</a></p>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<div id="ck" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:0 auto;background:#06210e;color:#e6efe8;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.35);font:15px/1.5 Barlow,system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+  <p style="margin:0;flex:1 1 320px">Usamos cookies para medir o uso do site e melhorar nossos anúncios. Veja a <a href="politica-de-privacidade.html" style="color:#f6c400">Política de Privacidade</a>.</p>
+  <div style="display:flex;gap:10px;flex:0 0 auto">
+    <button type="button" id="ck-no" style="min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer">Recusar</button>
+    <button type="button" id="ck-ok" style="min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#f6c400;color:#06210e;font:700 15px Barlow,sans-serif;cursor:pointer">Aceitar</button>
+  </div>
+</div>
+<script>
+{
+const ck=document.getElementById('ck');
+let v=null;try{v=localStorage.getItem('sm_consent');}catch(e){}
+if(!v){ck.hidden=false;ck.style.display='flex';}else{ck.style.display='none';}
+const set=g=>{try{localStorage.setItem('sm_consent',g);}catch(e){}
+  const s=g==='granted'?'granted':'denied';
+  gtag('consent','update',{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s});
+  dataLayer.push({event:'consent_update',consent:g});ck.hidden=true;ck.style.display='none';};
+document.getElementById('ck-ok').addEventListener('click',()=>set('granted'));
+document.getElementById('ck-no').addEventListener('click',()=>set('denied'));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a)dataLayer.push({event:'whatsapp_click',link_url:a.href});
+  const t=e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(t)dataLayer.push({event:t.href.startsWith('tel:')?'phone_click':'email_click'});});
+}
+</script>
 </body>
 </html>
